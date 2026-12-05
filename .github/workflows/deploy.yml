@@ -1,0 +1,37 @@
+name: "deploy to aws"
+
+
+# trigger the workflow from the github UI
+on:
+    workflow_dispatch:
+
+jobs:
+    deploy:
+        runs-on: self-hosted
+
+        steps:
+
+            - name: "setup nodejs"
+              uses: actions/setup-node@v7
+              with:
+                node-version: "24"
+
+            - name: "node version"
+              run: node -v
+        
+            - name: "checkout code"
+              uses: actions/checkout@v2
+            
+            - name: "install deps"
+              run: npm install
+
+            - name: "install pm2"
+              run: npm install -g pm2
+
+            - name: "runs test"
+              run: npm test
+
+            - name: "deploy to aws"
+              run: pm2 start src/index.js --name "shopcart"
+             
+
