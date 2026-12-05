@@ -31,7 +31,7 @@ jobs:
             - name: "runs test"
               run: npm test
 
-            - name: "deploy to aws"
-              run: pm2 start src/index.js --name "shopcart"
+            - name: Restart ShopCart
+              run: pm2 restart shopcart
              
 
